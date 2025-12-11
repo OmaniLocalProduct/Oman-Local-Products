@@ -1,0 +1,30 @@
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL= http://localhost:3002 
+    depends_on:
+      - server
+    networks:
+      - app-network
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    networks:
+      - app-network
+    environment:
+      PORT =3002
+      MONGO_USERNAME=admin
+      MONGO_PASSWORD=12345
+      MONGO_DATABASE=LocalProductsCluster
+networks:
+      app-network:
+          driver: bridge
+
