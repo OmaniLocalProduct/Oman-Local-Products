@@ -11,29 +11,29 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// 🔹 MongoDB connection (ONLY ONCE)
+// MongoDB connection (ONLY ONCE)
 const URI = `mongodb+srv://${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@localproductscluster.fxpucnn.mongodb.net/${process.env.MONGO_DATABASE}?retryWrites=true&w=majority`;
 
 mongoose
   .connect(URI)
   .then(() => {
-    console.log("✅ MongoDB connected");
+    console.log("MongoDB connected");
 
-    // 🔹 Start server ONLY AFTER DB connects
+    // Start server ONLY AFTER DB connects
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => {
-      console.log(`✅ Server running on port ${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   })
   .catch((err) => {
-    console.error("❌ MongoDB connection failed:", err.message);
+    console.error(" MongoDB connection failed:", err.message);
     process.exit(1);
   });
 
 // ---------------- ROUTES ----------------
 
 app.get("/", (req, res) => {
-  res.send("Server is running 🚀");
+  res.send("Server is running ");
 });
 
 app.post("/registerUser", async (req, res) => {
