@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(cors());
 
 // 🔹 MongoDB connection (ONLY ONCE)
-const URI = `mongodb+srv://${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@itcluster.quf0h.mongodb.net/${process.env.MONGO_DATABASE}?retryWrites=true&w=majority`;
+const URI = `mongodb+srv://${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@localproductscluster.fxpucnn.mongodb.net/${process.env.MONGO_DATABASE}?retryWrites=true&w=majority`;
 
 mongoose
   .connect(URI)
