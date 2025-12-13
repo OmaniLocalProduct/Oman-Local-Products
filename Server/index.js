@@ -66,36 +66,26 @@ app.listen(3002, () => {
     console.log("You are connected");
   }); 
 
-const express = require("express");
-const mongoose = require("mongoose");
-require("dotenv").config();
+dotenv.config();
 
 const app = express();
-
-// Middleware
 app.use(express.json());
 
-// 🔹 MongoDB connection
 const MONGO_URI = `mongodb+srv://${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@itcluster.quf0h.mongodb.net/${process.env.MONGO_DATABASE}?retryWrites=true&w=majority&appName=itcluster`;
 
-mongoose
-  .connect(MONGO_URI)
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch((err) => {
-    console.error("❌ MongoDB connection error:", err.message);
-    process.exit(1);
-  });
+try {
+  await mongoose.connect(MONGO_URI);
+  console.log("✅ MongoDB connected");
+} catch (err) {
+  console.error("❌ MongoDB connection failed:", err.message);
+  process.exit(1);
+}
 
-// 🔹 Test route (IMPORTANT)
-app.get("/", (req, res) => {
-  res.send("Server is running 🚀");
-});
+app.get("/", (req, res) => res.send("Server is running 🚀"));
 
-// 🔹 Start server (Render-safe)
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`✅ Server running on port ${PORT}`);
-});
+app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+
 
 
 
